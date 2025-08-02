@@ -33,8 +33,8 @@ export default function GallerySection() {
   ];
 
   return (
-    <section className="p-8 lg:p-12">
-      <div className="max-w-6xl mx-auto">
+    <section className="p-8 lg:p-12 min-h-screen flex items-center">
+      <div className="max-w-6xl mx-auto w-full">
         <h2 className="text-3xl font-bold text-gray-800 mb-8">Gallery</h2>
         <p className="text-gray-600 mb-12 text-center max-w-2xl mx-auto">
           Explore my gallery showcasing professional moments, achievements, work samples, and memorable experiences throughout my journey in HR management, AI innovation, and content creation.

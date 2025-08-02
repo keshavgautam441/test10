@@ -21,7 +21,7 @@ const navigationItems = [
 export default function Sidebar({ activeSection, onSectionChange, isMobileOpen }: SidebarProps) {
   const sidebarClasses = `
     fixed left-0 top-0 h-full w-80 bg-white sidebar-shadow z-40 
-    transition-transform duration-300 ease-in-out
+    transition-all duration-300 ease-in-out
     ${isMobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
   `;
 
@@ -32,33 +32,33 @@ export default function Sidebar({ activeSection, onSectionChange, isMobileOpen }
         <img
           src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400"
           alt="Keshav Gautam Professional Portrait"
-          className="w-32 h-32 rounded-full mx-auto mb-4 shadow-lg object-cover"
+          className="w-32 h-32 rounded-full mx-auto mb-4 shadow-lg object-cover opacity-0 animate-scaleIn hover:shadow-xl transition-shadow duration-300"
         />
-        <h2 className="text-xl font-semibold text-gray-800 mb-2">Keshav Gautam</h2>
-        <p className="text-sm portfolio-secondary">HR Manager & AI Innovator</p>
+        <h2 className="text-xl font-semibold text-gray-800 mb-2 opacity-0 animate-fadeInUp" style={{animationDelay: '0.2s'}}>Keshav Gautam</h2>
+        <p className="text-sm portfolio-secondary opacity-0 animate-fadeInUp" style={{animationDelay: '0.4s'}}>HR Manager & AI Innovator</p>
       </div>
 
       {/* Navigation */}
       <nav className="p-6">
         <ul className="space-y-2">
-          {navigationItems.map((item) => {
+          {navigationItems.map((item, index) => {
             const IconComponent = item.icon;
             const isActive = activeSection === item.id;
             
             return (
-              <li key={item.id}>
+              <li key={item.id} style={{animationDelay: `${index * 0.1}s`}} className="opacity-0 animate-slideInLeft">
                 <button
                   onClick={() => onSectionChange(item.id)}
                   className={`
-                    w-full flex items-center p-3 rounded-lg transition-colors focus-visible
+                    w-full flex items-center p-3 rounded-lg transition-all duration-300 focus-visible nav-link group
                     ${isActive 
-                      ? "portfolio-primary bg-blue-50" 
-                      : "text-gray-600 nav-link-hover"
+                      ? "portfolio-primary bg-blue-50 shadow-md transform scale-105" 
+                      : "text-gray-600 nav-link-hover hover:shadow-sm hover:scale-102"
                     }
                   `}
                 >
-                  <IconComponent className="w-5 h-5 mr-3" />
-                  {item.label}
+                  <IconComponent className={`w-5 h-5 mr-3 transition-transform duration-300 ${isActive ? 'scale-110' : 'group-hover:scale-110'}`} />
+                  <span className="font-medium">{item.label}</span>
                 </button>
               </li>
             );

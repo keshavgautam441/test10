@@ -6,11 +6,11 @@ interface ProjectsSectionProps {
 
 export default function ProjectsSection({ onNavigate }: ProjectsSectionProps) {
   return (
-    <section className="p-8 lg:p-12">
-      <div className="max-w-6xl mx-auto">
+    <section className="p-8 lg:p-12 min-h-screen flex items-center">
+      <div className="max-w-6xl mx-auto w-full">
         <h2 className="text-3xl font-bold text-gray-800 mb-8">Projects & Achievements</h2>
         
-        <div className="grid lg:grid-cols-3 gap-8">
+        <div className="grid lg:grid-cols-3 gap-8 mb-12">
           <div className="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
             <img
               src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400"
@@ -66,7 +66,7 @@ export default function ProjectsSection({ onNavigate }: ProjectsSectionProps) {
           </div>
         </div>
         
-        <div className="mt-12 hero-gradient rounded-xl p-8 text-white text-center">
+        <div className="hero-gradient rounded-xl p-8 text-white text-center">
           <h3 className="text-2xl font-bold mb-4">Ready to Collaborate?</h3>
           <p className="mb-6">
             I invite you to connect with me and join me on this exciting journey. Together, we can create a future filled with innovation, creativity, and limitless potential.

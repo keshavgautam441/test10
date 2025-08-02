@@ -29,8 +29,8 @@ export default function TestimonialsSection() {
   ];
 
   return (
-    <section className="p-8 lg:p-12">
-      <div className="max-w-4xl mx-auto">
+    <section className="p-8 lg:p-12 min-h-screen flex items-center">
+      <div className="max-w-4xl mx-auto w-full">
         <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center">Testimonials</h2>
         <p className="text-gray-600 mb-12 text-center max-w-2xl mx-auto">
           Discover what colleagues, clients, and collaborators have to say about working with me. These testimonials reflect the experiences of those who have witnessed my skills and dedication.

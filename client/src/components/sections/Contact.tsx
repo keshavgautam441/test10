@@ -62,8 +62,8 @@ export default function ContactSection() {
   };
 
   return (
-    <section className="p-8 lg:p-12">
-      <div className="max-w-4xl mx-auto">
+    <section className="p-8 lg:p-12 min-h-screen flex items-center">
+      <div className="max-w-4xl mx-auto w-full">
         <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center">Get In Touch</h2>
         <p className="text-gray-600 mb-12 text-center max-w-2xl mx-auto">
           Have a project in mind or just want to say hello? Fill out the form below and I'll get back to you as soon as possible. Let's explore new opportunities together.

@@ -2,8 +2,8 @@ import { CheckCircle } from "lucide-react";
 
 export default function ResumeSection() {
   return (
-    <section className="p-8 lg:p-12">
-      <div className="max-w-4xl mx-auto">
+    <section className="p-8 lg:p-12 min-h-screen flex items-center">
+      <div className="max-w-4xl mx-auto w-full">
         <h2 className="text-3xl font-bold text-gray-800 mb-8">Resume</h2>
         
         <div className="grid lg:grid-cols-2 gap-12">
