@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keshav Gautam - HR Manager & AI Innovator</title>
+    <meta name="description" content="Professional portfolio of Keshav Gautam - MBA in HR Management, Certified Prompt Engineer, and Founder of LPOFT Nepal. Expertise in AI innovation and human resources.">
+    
+    <!-- React and ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Lucide React Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="root"></div>
+
+    <!-- React Components -->
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+        
+        // Icon components from Lucide
+        const {
+            Home, User, FileText, Briefcase, Camera, MessageSquare, Mail,
+            GraduationCap, Bot, Users, ArrowRight, ChevronDown, Award, Video,
+            CheckCircle, Trophy, Star, MapPin, Phone, Linkedin, Youtube, 
+            Twitter, Instagram, Send, Loader2, Menu, X
+        } = lucide;
+
+        // Sidebar Component
+        function Sidebar({ activeSection, onSectionChange, isMobileOpen }) {
+            const navigationItems = [
+                { id: "home", label: "Home", icon: Home },
+                { id: "about", label: "About", icon: User },
+                { id: "resume", label: "Resume", icon: FileText },
+                { id: "projects", label: "Projects", icon: Briefcase },
+                { id: "gallery", label: "Gallery", icon: Camera },
+                { id: "testimonials", label: "Testimonials", icon: MessageSquare },
+                { id: "contact", label: "Contact", icon: Mail },
+            ];
+
+            const sidebarClasses = `sidebar ${isMobileOpen ? 'sidebar-mobile-open' : ''}`;
+
+            return (
+                <div className={sidebarClasses}>
+                    {/* Profile Section */}
+                    <div className="sidebar-profile">
+                        <img
+                            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400"
+                            alt="Keshav Gautam Professional Portrait"
+                            className="profile-image animate-scaleIn"
+                        />
+                        <h2 className="profile-name animate-fadeInUp">Keshav Gautam</h2>
+                        <p className="profile-title animate-fadeInUp">HR Manager & AI Innovator</p>
+                    </div>
+
+                    {/* Navigation */}
+                    <nav className="sidebar-nav">
+                        <ul className="nav-list">
+                            {navigationItems.map((item, index) => {
+                                const IconComponent = item.icon;
+                                const isActive = activeSection === item.id;
+                                
+                                return (
+                                    <li key={item.id} className="nav-item animate-slideInLeft" style={{animationDelay: `${index * 0.1}s`}}>
+                                        <button
+                                            onClick={() => onSectionChange(item.id)}
+                                            className={`nav-link ${isActive ? 'nav-active' : ''}`}
+                                        >
+                                            <IconComponent className="nav-icon" />
+                                            <span className="nav-label">{item.label}</span>
+                                        </button>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </nav>
+                </div>
+            );
+        }
+
+        // Home Section Component
+        function HomeSection({ onNavigate }) {
+            return (
+                <section className="section home-section">
+                    <div className="container">
+                        <div className="home-content">
+                            <div className="hero-text animate-fadeInUp">
+                                <h1 className="hero-title">
+                                    I'm <span className="text-primary">Keshav Gautam</span>
+                                </h1>
+                                <h2 className="hero-subtitle">
+                                    HR Manager & <span className="text-accent">AI Innovator</span>
+                                </h2>
+                                <p className="hero-description">
+                                    Welcome to my personal website! I am an accomplished professional with a Master's in Business Administration (MBA) specializing in HR Management from DAV Business College and A Certified Prompt Engineer from Vanderbilt University.
+                                </p>
+                            </div>
+
+                            <div className="hero-cards animate-slideInUp">
+                                <div className="hero-card animate-fadeInUp" style={{animationDelay: '0.2s'}}>
+                                    <div className="card-icon">
+                                        <GraduationCap />
+                                    </div>
+                                    <h3>Educational Excellence</h3>
+                                    <p>MBA in HR Management with specialized training in modern business practices</p>
+                                </div>
+                                <div className="hero-card animate-fadeInUp" style={{animationDelay: '0.4s'}}>
+                                    <div className="card-icon">
+                                        <Bot />
+                                    </div>
+                                    <h3>AI Innovation</h3>
+                                    <p>Certified Prompt Engineer driving technological advancement</p>
+                                </div>
+                                <div className="hero-card animate-fadeInUp" style={{animationDelay: '0.6s'}}>
+                                    <div className="card-icon">
+                                        <Users />
+                                    </div>
+                                    <h3>Leadership</h3>
+                                    <p>Founder of LPOFT Nepal, inspiring transformation</p>
+                                </div>
+                            </div>
+
+                            <div className="hero-cta animate-fadeInUp" style={{animationDelay: '0.8s'}}>
+                                <button
+                                    onClick={() => onNavigate("about")}
+                                    className="btn btn-primary"
+                                >
+                                    Learn More About Me <ArrowRight className="btn-icon" />
+                                </button>
+                            </div>
+                        </div>
+
+                        {/* Scroll indicator */}
+                        <div className="scroll-indicator animate-bounce" style={{animationDelay: '1s'}}>
+                            <ChevronDown />
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        // About Section Component
+        function AboutSection() {
+            return (
+                <section className="section about-section">
+                    <div className="container">
+                        <h2 className="section-title animate-fadeInUp">About Me</h2>
+                        
+                        <div className="about-content">
+                            <div className="about-image animate-slideInLeft">
+                                <img
+                                    src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600"
+                                    alt="HR Management Professional"
+                                />
+                            </div>
+                            <div className="about-text animate-slideInRight">
+                                <h3>HR Professional & AI Innovator</h3>
+                                <p>
+                                    With a strong foundation in business administration, extensive expertise in HR management, and a passion for leveraging AI and innovative technologies, I am committed to making a meaningful impact in every endeavor I undertake.
+                                </p>
+                                <p>
+                                    My achievements and leadership roles reflect my dedication to excellence, creativity, and continuous learning. As the founder of LPOFT Nepal, I strive to drive forward-thinking initiatives that inspire and transform lives.
+                                </p>
+                                <p>
+                                    Whether through my work in media, my role as a trainer and choreographer, or my involvement in AI and content creation, I am passionate about pushing boundaries and exploring new possibilities.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="about-skills">
+                            <div className="skill-card animate-scaleIn" style={{animationDelay: '0.6s'}}>
+                                <Briefcase className="skill-icon" />
+                                <h4>MBA in HR</h4>
+                                <p>DAV Business College</p>
+                            </div>
+                            <div className="skill-card animate-scaleIn" style={{animationDelay: '0.7s'}}>
+                                <Award className="skill-icon" />
+                                <h4>Prompt Engineer</h4>
+                                <p>Vanderbilt University</p>
+                            </div>
+                            <div className="skill-card animate-scaleIn" style={{animationDelay: '0.8s'}}>
+                                <Video className="skill-icon" />
+                                <h4>Content Creator</h4>
+                                <p>YouTube & Media</p>
+                            </div>
+                            <div className="skill-card animate-scaleIn" style={{animationDelay: '0.9s'}}>
+                                <Users className="skill-icon" />
+                                <h4>Founder</h4>
+                                <p>LPOFT Nepal</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        // Resume Section Component
+        function ResumeSection() {
+            return (
+                <section className="section resume-section">
+                    <div className="container">
+                        <h2 className="section-title animate-fadeInUp">Resume</h2>
+                        
+                        <div className="resume-content">
+                            <div className="resume-column animate-slideInLeft">
+                                <h3 className="resume-heading">Education</h3>
+                                
+                                <div className="timeline">
+                                    <div className="timeline-item animate-fadeInUp" style={{animationDelay: '0.4s'}}>
+                                        <h4>Master of Business Administration (MBA)</h4>
+                                        <p className="text-accent">HR Management Specialization</p>
+                                        <p className="institution">DAV Business College</p>
+                                        <p className="date">2021 - 2023</p>
+                                    </div>
+                                    
+                                    <div className="timeline-item animate-fadeInUp" style={{animationDelay: '0.6s'}}>
+                                        <h4>Certified Prompt Engineer</h4>
+                                        <p className="text-accent">AI & Machine Learning</p>
+                                        <p className="institution">Vanderbilt University</p>
+                                        <p className="date">2023</p>
+                                    </div>
+                                </div>
+                                
+                                <h3 className="resume-heading animate-fadeInUp" style={{animationDelay: '0.8s'}}>Certifications</h3>
+                                <div className="certifications animate-scaleIn" style={{animationDelay: '1s'}}>
+                                    <div className="cert-item">
+                                        <CheckCircle className="cert-icon" />
+                                        Fashion Choreographer Certification
+                                    </div>
+                                    <div className="cert-item">
+                                        <CheckCircle className="cert-icon" />
+                                        Public Relations Specialist
+                                    </div>
+                                    <div className="cert-item">
+                                        <CheckCircle className="cert-icon" />
+                                        Leadership Development Program
+                                    </div>
+                                    <div className="cert-item">
+                                        <CheckCircle className="cert-icon" />
+                                        Digital Marketing Certification
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div className="resume-column animate-slideInRight">
+                                <h3 className="resume-heading">Professional Experience</h3>
+                                
+                                <div className="timeline">
+                                    <div className="timeline-item animate-fadeInUp" style={{animationDelay: '0.6s'}}>
+                                        <h4>Founder & CEO</h4>
+                                        <p className="text-accent">LPOFT Nepal</p>
+                                        <p className="date">2022 - Present</p>
+                                        <ul>
+                                            <li>• Leading innovative initiatives in technology and education</li>
+                                            <li>• Developing AI-driven solutions for business optimization</li>
+                                            <li>• Managing cross-functional teams and strategic partnerships</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div className="timeline-item animate-fadeInUp" style={{animationDelay: '0.8s'}}>
+                                        <h4>Fashion Choreographer & Trainer</h4>
+                                        <p className="text-accent">Freelance</p>
+                                        <p className="date">2020 - Present</p>
+                                        <ul>
+                                            <li>• Choreographing fashion shows and cultural events</li>
+                                            <li>• Training aspiring models and performers</li>
+                                            <li>• Collaborating with fashion brands and designers</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div className="timeline-item animate-fadeInUp" style={{animationDelay: '1s'}}>
+                                        <h4>Content Creator</h4>
+                                        <p className="text-accent">YouTube & Digital Media</p>
+                                        <p className="date">2019 - Present</p>
+                                        <ul>
+                                            <li>• Creating educational and entertainment content</li>
+                                            <li>• Building engaged communities across platforms</li>
+                                            <li>• Leveraging AI tools for content optimization</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        // Projects Section Component
+        function ProjectsSection({ onNavigate }) {
+            return (
+                <section className="section projects-section">
+                    <div className="container-large">
+                        <h2 className="section-title animate-fadeInUp">Projects & Achievements</h2>
+                        
+                        <div className="projects-grid">
+                            <div className="project-card animate-scaleIn" style={{animationDelay: '0.2s'}}>
+                                <img
+                                    src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400"
+                                    alt="Educational Technology"
+                                />
+                                <div className="project-content">
+                                    <h3>Educational & Training</h3>
+                                    <p>
+                                        A comprehensive review of my educational journey, professional training programs, and continuous learning initiatives in HR management and AI technologies.
+                                    </p>
+                                    <div className="project-tags">
+                                        <GraduationCap className="tag-icon" />
+                                        MBA • Prompt Engineering • Leadership
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div className="project-card animate-scaleIn" style={{animationDelay: '0.4s'}}>
+                                <img
+                                    src="https://images.unsplash.com/photo-1591115765373-5207764f72e7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400"
+                                    alt="Awards and Recognition"
+                                />
+                                <div className="project-content">
+                                    <h3>Achievements & Recognitions</h3>
+                                    <p>
+                                        Highlighting my professional accomplishments, industry recognitions, and awards that demonstrate excellence in HR management, content creation, and innovation.
+                                    </p>
+                                    <div className="project-tags">
+                                        <Trophy className="tag-icon" />
+                                        Industry Awards • Certifications • Recognition
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div className="project-card animate-scaleIn" style={{animationDelay: '0.6s'}}>
+                                <img
+                                    src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400"
+                                    alt="Leadership and Teamwork"
+                                />
+                                <div className="project-content">
+                                    <h3>Leadership & Organizational Roles</h3>
+                                    <p>
+                                        Showcasing my leadership positions, organizational responsibilities, and roles that have shaped my professional journey and impact on communities.
+                                    </p>
+                                    <div className="project-tags">
+                                        <Users className="tag-icon" />
+                                        LPOFT Nepal • Team Leadership • Innovation
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div className="cta-section animate-fadeInUp" style={{animationDelay: '0.8s'}}>
+                            <h3>Ready to Collaborate?</h3>
+                            <p>
+                                I invite you to connect with me and join me on this exciting journey. Together, we can create a future filled with innovation, creativity, and limitless potential.
+                            </p>
+                            <button
+                                onClick={() => onNavigate("contact")}
+                                className="btn btn-secondary"
+                            >
+                                Get In Touch <ArrowRight className="btn-icon" />
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        // Gallery Section Component
+        function GallerySection() {
+            const galleryItems = [
+                {
+                    src: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400",
+                    alt: "Professional Networking Event",
+                    title: "Professional Networking"
+                },
+                {
+                    src: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400",
+                    alt: "AI Technology Innovation",
+                    title: "AI Innovation"
+                },
+                {
+                    src: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400",
+                    alt: "Leadership Team Building",
+                    title: "Team Leadership"
+                },
+                {
+                    src: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400",
+                    alt: "Content Creation Studio",
+                    title: "Content Creation"
+                },
+                {
+                    src: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400",
+                    alt: "Awards Recognition Event",
+                    title: "Awards & Recognition"
+                },
+                {
+                    src: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400",
+                    alt: "Fashion Choreography Training",
+                    title: "Fashion Choreography"
+                }
+            ];
+
+            return (
+                <section className="section gallery-section">
+                    <div className="container-large">
+                        <h2 className="section-title animate-fadeInUp">Gallery</h2>
+                        <p className="section-description animate-fadeInUp" style={{animationDelay: '0.2s'}}>
+                            Explore my gallery showcasing professional moments, achievements, work samples, and memorable experiences throughout my journey in HR management, AI innovation, and content creation.
+                        </p>
+                        
+                        <div className="gallery-grid">
+                            {galleryItems.map((item, index) => (
+                                <div
+                                    key={index}
+                                    className="gallery-item animate-scaleIn"
+                                    style={{animationDelay: `${0.4 + index * 0.1}s`}}
+                                >
+                                    <img src={item.src} alt={item.alt} />
+                                    <div className="gallery-overlay">
+                                        <p>{item.title}</p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        // Testimonials Section Component
+        function TestimonialsSection() {
+            const testimonials = [
+                {
+                    name: "Dr. Rajesh Sharma",
+                    role: "Dean, DAV Business College",
+                    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=150&h=150",
+                    testimonial: "Keshav has always stood out as an exceptional student with remarkable dedication to HR management principles. His innovative approach to integrating AI technologies with traditional HR practices is truly commendable."
+                },
+                {
+                    name: "Priya Adhikari",
+                    role: "HR Director, Tech Solutions Inc.",
+                    image: "https://images.unsplash.com/photo-1494790108755-2616b612b47c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=150&h=150",
+                    testimonial: "Working with Keshav on AI-driven HR solutions has been an incredible experience. His expertise in prompt engineering and deep understanding of human resources creates perfect synergy for modern workplace challenges."
+                },
+                {
+                    name: "Arun Thapa",
+                    role: "Fashion Designer & Event Coordinator",
+                    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=150&h=150",
+                    testimonial: "Keshav's choreography skills and creative vision have elevated our fashion shows to new heights. His ability to blend traditional elements with modern innovation is truly remarkable."
+                },
+                {
+                    name: "Sameer Ghimire",
+                    role: "Tech Entrepreneur & Startup Mentor",
+                    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=150&h=150",
+                    testimonial: "Keshav's leadership at LPOFT Nepal demonstrates his visionary approach to technology and innovation. His work in AI and content creation is inspiring the next generation of entrepreneurs."
+                }
+            ];
+
+            return (
+                <section className="section testimonials-section">
+                    <div className="container">
+                        <h2 className="section-title animate-fadeInUp">Testimonials</h2>
+                        <p className="section-description animate-fadeInUp" style={{animationDelay: '0.2s'}}>
+                            Discover what colleagues, clients, and collaborators have to say about working with me. These testimonials reflect the experiences of those who have witnessed my skills and dedication.
+                        </p>
+                        
+                        <div className="testimonials-grid">
+                            {testimonials.map((testimonial, index) => (
+                                <div key={index} className="testimonial-card animate-slideInUp" style={{animationDelay: `${0.4 + index * 0.2}s`}}>
+                                    <div className="testimonial-header">
+                                        <img
+                                            src={testimonial.image}
+                                            alt={testimonial.name}
+                                            className="testimonial-avatar"
+                                        />
+                                        <div className="testimonial-info">
+                                            <h4>{testimonial.name}</h4>
+                                            <p>{testimonial.role}</p>
+                                        </div>
+                                    </div>
+                                    <p className="testimonial-text">"{testimonial.testimonial}"</p>
+                                    <div className="testimonial-rating">
+                                        {[...Array(5)].map((_, i) => (
+                                            <Star key={i} className="star-icon" />
+                                        ))}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        // Contact Section Component
+        function ContactSection() {
+            const [formData, setFormData] = useState({
+                name: '',
+                email: '',
+                subject: '',
+                message: ''
+            });
+            const [isSubmitted, setIsSubmitted] = useState(false);
+            const [isLoading, setIsLoading] = useState(false);
+
+            const handleSubmit = async (e) => {
+                e.preventDefault();
+                setIsLoading(true);
+                
+                // Simulate form submission
+                setTimeout(() => {
+                    setIsLoading(false);
+                    setIsSubmitted(true);
+                    setFormData({ name: '', email: '', subject: '', message: '' });
+                    setTimeout(() => setIsSubmitted(false), 3000);
+                }, 1000);
+            };
+
+            const handleChange = (e) => {
+                setFormData({
+                    ...formData,
+                    [e.target.name]: e.target.value
+                });
+            };
+
+            return (
+                <section className="section contact-section">
+                    <div className="container">
+                        <h2 className="section-title animate-fadeInUp">Get In Touch</h2>
+                        <p className="section-description animate-fadeInUp" style={{animationDelay: '0.2s'}}>
+                            Have a project in mind or just want to say hello? Fill out the form below and I'll get back to you as soon as possible. Let's explore new opportunities together.
+                        </p>
+                        
+                        <div className="contact-content">
+                            <div className="contact-info animate-slideInLeft" style={{animationDelay: '0.4s'}}>
+                                <h3>Contact Information</h3>
+                                
+                                <div className="contact-items">
+                                    <div className="contact-item animate-fadeInUp" style={{animationDelay: '0.6s'}}>
+                                        <div className="contact-icon">
+                                            <MapPin />
+                                        </div>
+                                        <div className="contact-details">
+                                            <h4>Location</h4>
+                                            <p>Kathmandu, Nepal</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div className="contact-item animate-fadeInUp" style={{animationDelay: '0.7s'}}>
+                                        <div className="contact-icon">
+                                            <Mail />
+                                        </div>
+                                        <div className="contact-details">
+                                            <h4>Email</h4>
+                                            <p>keshav.gautam@lpoftnepal.com</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div className="contact-item animate-fadeInUp" style={{animationDelay: '0.8s'}}>
+                                        <div className="contact-icon">
+                                            <Phone />
+                                        </div>
+                                        <div className="contact-details">
+                                            <h4>Phone</h4>
+                                            <p>+977 98XXXXXXXX</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div className="social-links">
+                                    <h4>Follow Me</h4>
+                                    <div className="social-icons">
+                                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="social-icon">
+                                            <Linkedin />
+                                        </a>
+                                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="social-icon">
+                                            <Youtube />
+                                        </a>
+                                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="social-icon">
+                                            <Twitter />
+                                        </a>
+                                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="social-icon">
+                                            <Instagram />
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div className="contact-form-container animate-slideInRight" style={{animationDelay: '0.6s'}}>
+                                {isSubmitted ? (
+                                    <div className="success-message animate-scaleIn">
+                                        <div className="success-icon">✓</div>
+                                        <h3>Message Sent Successfully!</h3>
+                                        <p>Thank you for reaching out. I'll get back to you soon.</p>
+                                    </div>
+                                ) : (
+                                    <form onSubmit={handleSubmit} className="contact-form">
+                                        <div className="form-group">
+                                            <label htmlFor="name">Your Name</label>
+                                            <input
+                                                type="text"
+                                                id="name"
+                                                name="name"
+                                                value={formData.name}
+                                                onChange={handleChange}
+                                                placeholder="Enter your full name"
+                                                required
+                                            />
+                                        </div>
+                                        
+                                        <div className="form-group">
+                                            <label htmlFor="email">Your Email</label>
+                                            <input
+                                                type="email"
+                                                id="email"
+                                                name="email"
+                                                value={formData.email}
+                                                onChange={handleChange}
+                                                placeholder="Enter your email address"
+                                                required
+                                            />
+                                        </div>
+                                        
+                                        <div className="form-group">
+                                            <label htmlFor="subject">Subject</label>
+                                            <input
+                                                type="text"
+                                                id="subject"
+                                                name="subject"
+                                                value={formData.subject}
+                                                onChange={handleChange}
+                                                placeholder="Enter message subject"
+                                                required
+                                            />
+                                        </div>
+                                        
+                                        <div className="form-group">
+                                            <label htmlFor="message">Message</label>
+                                            <textarea
+                                                id="message"
+                                                name="message"
+                                                rows="5"
+                                                value={formData.message}
+                                                onChange={handleChange}
+                                                placeholder="Enter your message"
+                                                required
+                                            ></textarea>
+                                        </div>
+                                        
+                                        <button type="submit" className="btn btn-primary" disabled={isLoading}>
+                                            {isLoading ? (
+                                                <>
+                                                    <Loader2 className="btn-icon spinning" />
+                                                    Sending...
+                                                </>
+                                            ) : (
+                                                <>
+                                                    Send Message <Send className="btn-icon" />
+                                                </>
+                                            )}
+                                        </button>
+                                    </form>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        // Main Portfolio Component
+        function Portfolio() {
+            const [activeSection, setActiveSection] = useState("home");
+            const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+            const [isTransitioning, setIsTransitioning] = useState(false);
+            const containerRef = useRef(null);
+            const touchStartY = useRef(0);
+            const lastScrollTime = useRef(0);
+
+            const sections = ["home", "about", "resume", "projects", "gallery", "testimonials", "contact"];
+
+            const handleSectionChange = (section, fromScroll = false) => {
+                if (section === activeSection) return;
+                
+                setIsTransitioning(true);
+                setTimeout(() => {
+                    setActiveSection(section);
+                    setIsMobileMenuOpen(false);
+                    setIsTransitioning(false);
+                }, 150);
+            };
+
+            const handleWheelScroll = (e) => {
+                e.preventDefault();
+                
+                const now = Date.now();
+                if (now - lastScrollTime.current < 1000 || isTransitioning) return;
+                
+                lastScrollTime.current = now;
+                
+                const currentIndex = sections.indexOf(activeSection);
+                let nextIndex;
+                
+                if (e.deltaY > 0 && currentIndex < sections.length - 1) {
+                    nextIndex = currentIndex + 1;
+                } else if (e.deltaY < 0 && currentIndex > 0) {
+                    nextIndex = currentIndex - 1;
+                }
+                
+                if (nextIndex !== undefined) {
+                    handleSectionChange(sections[nextIndex], true);
+                }
+            };
+
+            const handleTouchStart = (e) => {
+                touchStartY.current = e.touches[0].clientY;
+            };
+
+            const handleTouchEnd = (e) => {
+                if (isTransitioning) return;
+                
+                const touchEndY = e.changedTouches[0].clientY;
+                const diff = touchStartY.current - touchEndY;
+                const threshold = 50;
+                
+                if (Math.abs(diff) > threshold) {
+                    const now = Date.now();
+                    if (now - lastScrollTime.current < 1000) return;
+                    
+                    lastScrollTime.current = now;
+                    
+                    const currentIndex = sections.indexOf(activeSection);
+                    let nextIndex;
+                    
+                    if (diff > 0 && currentIndex < sections.length - 1) {
+                        nextIndex = currentIndex + 1;
+                    } else if (diff < 0 && currentIndex > 0) {
+                        nextIndex = currentIndex - 1;
+                    }
+                    
+                    if (nextIndex !== undefined) {
+                        handleSectionChange(sections[nextIndex], true);
+                    }
+                }
+            };
+
+            const handleKeyDown = (e) => {
+                if (isTransitioning) return;
+                
+                const currentIndex = sections.indexOf(activeSection);
+                let nextIndex;
+                
+                if (e.key === 'ArrowDown' && currentIndex < sections.length - 1) {
+                    e.preventDefault();
+                    nextIndex = currentIndex + 1;
+                } else if (e.key === 'ArrowUp' && currentIndex > 0) {
+                    e.preventDefault();
+                    nextIndex = currentIndex - 1;
+                }
+                
+                if (nextIndex !== undefined) {
+                    handleSectionChange(sections[nextIndex], true);
+                }
+            };
+
+            useEffect(() => {
+                const container = containerRef.current;
+                if (!container) return;
+
+                container.addEventListener('wheel', handleWheelScroll, { passive: false });
+                container.addEventListener('touchstart', handleTouchStart);
+                container.addEventListener('touchend', handleTouchEnd);
+                document.addEventListener('keydown', handleKeyDown);
+
+                return () => {
+                    container.removeEventListener('wheel', handleWheelScroll);
+                    container.removeEventListener('touchstart', handleTouchStart);
+                    container.removeEventListener('touchend', handleTouchEnd);
+                    document.removeEventListener('keydown', handleKeyDown);
+                };
+            }, [activeSection, isTransitioning]);
+
+            const renderSection = () => {
+                switch (activeSection) {
+                    case "home":
+                        return <HomeSection onNavigate={handleSectionChange} />;
+                    case "about":
+                        return <AboutSection />;
+                    case "resume":
+                        return <ResumeSection />;
+                    case "projects":
+                        return <ProjectsSection onNavigate={handleSectionChange} />;
+                    case "gallery":
+                        return <GallerySection />;
+                    case "testimonials":
+                        return <TestimonialsSection />;
+                    case "contact":
+                        return <ContactSection />;
+                    default:
+                        return <HomeSection onNavigate={handleSectionChange} />;
+                }
+            };
+
+            return (
+                <div className="portfolio" ref={containerRef}>
+                    {/* Mobile Menu Button */}
+                    <button
+                        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                        className="mobile-menu-btn"
+                    >
+                        {isMobileMenuOpen ? <X /> : <Menu />}
+                    </button>
+
+                    {/* Mobile Overlay */}
+                    {isMobileMenuOpen && (
+                        <div
+                            className="mobile-overlay"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                        />
+                    )}
+
+                    {/* Sidebar */}
+                    <Sidebar
+                        activeSection={activeSection}
+                        onSectionChange={handleSectionChange}
+                        isMobileOpen={isMobileMenuOpen}
+                    />
+
+                    {/* Main Content */}
+                    <div className="main-content">
+                        <div className={`content-wrapper ${isTransitioning ? 'transitioning' : ''}`}>
+                            {renderSection()}
+                        </div>
+                    </div>
+
+                    {/* Section Indicators */}
+                    <div className="section-indicators">
+                        {sections.map((section, index) => (
+                            <button
+                                key={section}
+                                onClick={() => handleSectionChange(section)}
+                                className={`indicator ${activeSection === section ? 'active' : ''}`}
+                                title={section.charAt(0).toUpperCase() + section.slice(1)}
+                            />
+                        ))}
+                    </div>
+
+                    {/* Scroll Hint */}
+                    {activeSection === 'home' && (
+                        <div className="scroll-hint">
+                            <p>Scroll or use arrow keys to navigate</p>
+                            <div className="scroll-mouse">
+                                <div className="scroll-wheel"></div>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            );
+        }
+
+        // Render the application
+        ReactDOM.render(<Portfolio />, document.getElementById('root'));
+    </script>
+</body>
+</html>
