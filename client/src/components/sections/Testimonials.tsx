@@ -31,19 +31,19 @@ export default function TestimonialsSection() {
   return (
     <section className="p-8 lg:p-12 min-h-screen flex items-center">
       <div className="max-w-4xl mx-auto w-full">
-        <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center">Testimonials</h2>
-        <p className="text-gray-600 mb-12 text-center max-w-2xl mx-auto">
+        <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center opacity-0 animate-fadeInUp">Testimonials</h2>
+        <p className="text-gray-600 mb-12 text-center max-w-2xl mx-auto opacity-0 animate-fadeInUp" style={{animationDelay: '0.2s'}}>
           Discover what colleagues, clients, and collaborators have to say about working with me. These testimonials reflect the experiences of those who have witnessed my skills and dedication.
         </p>
         
         <div className="grid md:grid-cols-2 gap-8">
           {testimonials.map((testimonial, index) => (
-            <div key={index} className="bg-white p-8 rounded-xl shadow-lg">
+            <div key={index} className="bg-white p-8 rounded-xl shadow-lg card-hover opacity-0 animate-slideInUp" style={{animationDelay: `${0.4 + index * 0.2}s`}}>
               <div className="flex items-center mb-6">
                 <img
                   src={testimonial.image}
                   alt={testimonial.name}
-                  className="w-16 h-16 rounded-full object-cover mr-4"
+                  className="w-16 h-16 rounded-full object-cover mr-4 hover:scale-110 transition-transform duration-300"
                 />
                 <div>
                   <h4 className="font-semibold text-gray-800">{testimonial.name}</h4>
@@ -53,7 +53,7 @@ export default function TestimonialsSection() {
               <p className="text-gray-600 italic mb-4">"{testimonial.testimonial}"</p>
               <div className="flex text-yellow-400">
                 {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-current" />
+                  <Star key={i} className="w-4 h-4 fill-current hover:scale-125 transition-transform duration-200" style={{animationDelay: `${i * 0.1}s`}} />
                 ))}
               </div>
             </div>

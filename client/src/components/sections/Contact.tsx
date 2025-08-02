@@ -64,18 +64,18 @@ export default function ContactSection() {
   return (
     <section className="p-8 lg:p-12 min-h-screen flex items-center">
       <div className="max-w-4xl mx-auto w-full">
-        <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center">Get In Touch</h2>
-        <p className="text-gray-600 mb-12 text-center max-w-2xl mx-auto">
+        <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center opacity-0 animate-fadeInUp">Get In Touch</h2>
+        <p className="text-gray-600 mb-12 text-center max-w-2xl mx-auto opacity-0 animate-fadeInUp" style={{animationDelay: '0.2s'}}>
           Have a project in mind or just want to say hello? Fill out the form below and I'll get back to you as soon as possible. Let's explore new opportunities together.
         </p>
         
         <div className="grid lg:grid-cols-2 gap-12">
-          <div>
+          <div className="opacity-0 animate-slideInLeft" style={{animationDelay: '0.4s'}}>
             <h3 className="text-xl font-semibold mb-6 text-gray-800">Contact Information</h3>
             
             <div className="space-y-6">
-              <div className="flex items-center">
-                <div className="bg-blue-600 text-white p-3 rounded-lg mr-4">
+              <div className="flex items-center opacity-0 animate-fadeInUp" style={{animationDelay: '0.6s'}}>
+                <div className="bg-blue-600 text-white p-3 rounded-lg mr-4 hover:bg-blue-700 transition-colors duration-300">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
@@ -84,8 +84,8 @@ export default function ContactSection() {
                 </div>
               </div>
               
-              <div className="flex items-center">
-                <div className="bg-blue-600 text-white p-3 rounded-lg mr-4">
+              <div className="flex items-center opacity-0 animate-fadeInUp" style={{animationDelay: '0.7s'}}>
+                <div className="bg-blue-600 text-white p-3 rounded-lg mr-4 hover:bg-blue-700 transition-colors duration-300">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
@@ -94,8 +94,8 @@ export default function ContactSection() {
                 </div>
               </div>
               
-              <div className="flex items-center">
-                <div className="bg-blue-600 text-white p-3 rounded-lg mr-4">
+              <div className="flex items-center opacity-0 animate-fadeInUp" style={{animationDelay: '0.8s'}}>
+                <div className="bg-blue-600 text-white p-3 rounded-lg mr-4 hover:bg-blue-700 transition-colors duration-300">
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
@@ -144,9 +144,9 @@ export default function ContactSection() {
             </div>
           </div>
           
-          <div>
+          <div className="opacity-0 animate-slideInRight" style={{animationDelay: '0.6s'}}>
             {isSubmitted ? (
-              <div className="bg-green-50 border border-green-200 rounded-lg p-8 text-center">
+              <div className="bg-green-50 border border-green-200 rounded-lg p-8 text-center animate-scaleIn">
                 <div className="text-green-600 text-4xl mb-4">✓</div>
                 <h3 className="text-xl font-semibold text-green-800 mb-2">Message Sent Successfully!</h3>
                 <p className="text-green-700">Thank you for reaching out. I'll get back to you soon.</p>
