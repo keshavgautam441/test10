@@ -1,0 +1,614 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keshav Gautam - HR Professional & AI Innovator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#1e40af',
+                        'secondary': '#64748b',
+                        'accent': '#06b6d4',
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="font-inter bg-gray-50 text-slate-700">
+    
+    <!-- Mobile Menu Button -->
+    <button id="mobileMenuBtn" class="lg:hidden fixed top-4 left-4 z-50 bg-primary text-white p-3 rounded-lg shadow-lg">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <div id="sidebar" class="fixed left-0 top-0 h-full w-80 bg-white shadow-xl z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+        <div class="p-8 text-center border-b border-gray-200">
+            <!-- Professional business portrait of an accomplished HR professional -->
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400" alt="Keshav Gautam Professional Portrait" class="w-32 h-32 rounded-full mx-auto mb-4 shadow-lg object-cover">
+            <h2 class="text-xl font-semibold text-slate-800 mb-2">Keshav Gautam</h2>
+            <p class="text-sm text-secondary">HR Manager & AI Innovator</p>
+        </div>
+
+        <nav class="p-6">
+            <ul class="space-y-2">
+                <li><a href="#" class="nav-link flex items-center p-3 rounded-lg transition-colors hover:bg-blue-50 text-primary bg-blue-50" data-section="home"><i class="fas fa-home w-5 mr-3"></i>Home</a></li>
+                <li><a href="#" class="nav-link flex items-center p-3 rounded-lg transition-colors hover:bg-blue-50 text-secondary" data-section="about"><i class="fas fa-user w-5 mr-3"></i>About</a></li>
+                <li><a href="#" class="nav-link flex items-center p-3 rounded-lg transition-colors hover:bg-blue-50 text-secondary" data-section="resume"><i class="fas fa-file-alt w-5 mr-3"></i>Resume</a></li>
+                <li><a href="#" class="nav-link flex items-center p-3 rounded-lg transition-colors hover:bg-blue-50 text-secondary" data-section="projects"><i class="fas fa-briefcase w-5 mr-3"></i>Projects</a></li>
+                <li><a href="#" class="nav-link flex items-center p-3 rounded-lg transition-colors hover:bg-blue-50 text-secondary" data-section="gallery"><i class="fas fa-images w-5 mr-3"></i>Gallery</a></li>
+                <li><a href="#" class="nav-link flex items-center p-3 rounded-lg transition-colors hover:bg-blue-50 text-secondary" data-section="testimonials"><i class="fas fa-quote-left w-5 mr-3"></i>Testimonials</a></li>
+                <li><a href="#" class="nav-link flex items-center p-3 rounded-lg transition-colors hover:bg-blue-50 text-secondary" data-section="contact"><i class="fas fa-envelope w-5 mr-3"></i>Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="absolute bottom-6 left-6 right-6 text-center">
+            <div class="flex justify-center space-x-4 mb-4">
+                <a href="#" class="text-secondary hover:text-primary transition-colors"><i class="fab fa-linkedin text-xl"></i></a>
+                <a href="#" class="text-secondary hover:text-primary transition-colors"><i class="fab fa-twitter text-xl"></i></a>
+                <a href="#" class="text-secondary hover:text-primary transition-colors"><i class="fab fa-youtube text-xl"></i></a>
+            </div>
+            <p class="text-xs text-secondary">© 2024 Keshav Gautam</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="lg:ml-80 min-h-screen">
+        
+        <!-- Home Section -->
+        <section id="home" class="section-content p-8 lg:p-12">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h1 class="text-4xl lg:text-6xl font-bold text-slate-800 mb-6">
+                        Journey of <span class="text-primary">Passion</span>, 
+                        <span class="text-accent">Dedication</span>, 
+                        and <span class="text-primary">Innovation</span>
+                    </h1>
+                    <p class="text-xl text-secondary leading-relaxed max-w-3xl mx-auto">
+                        Welcome to my personal website! I am Keshav Gautam, an accomplished professional with a Master's in Business Administration (MBA) specializing in HR Management from DAV Business College and A Certified Prompt Engineer from Vanderbilt University.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8 mb-12">
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                        <div class="text-primary text-3xl mb-4"><i class="fas fa-graduation-cap"></i></div>
+                        <h3 class="text-xl font-semibold mb-3">Educational Excellence</h3>
+                        <p class="text-secondary">MBA in HR Management with specialized training in modern business practices</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                        <div class="text-primary text-3xl mb-4"><i class="fas fa-robot"></i></div>
+                        <h3 class="text-xl font-semibold mb-3">AI Innovation</h3>
+                        <p class="text-secondary">Certified Prompt Engineer driving technological advancement</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                        <div class="text-primary text-3xl mb-4"><i class="fas fa-users"></i></div>
+                        <h3 class="text-xl font-semibold mb-3">Leadership</h3>
+                        <p class="text-secondary">Founder of LPOFT Nepal, inspiring transformation</p>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <a href="#" class="inline-flex items-center bg-primary text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium" data-section="about">
+                        Learn More About Me <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section-content hidden p-8 lg:p-12">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-slate-800 mb-8">About Me</h2>
+                
+                <div class="grid lg:grid-cols-2 gap-12 items-center mb-12">
+                    <div>
+                        <!-- HR management professional in modern workplace setting -->
+                        <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="HR Management Professional" class="rounded-xl shadow-lg w-full h-auto">
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-4 text-slate-800">HR Professional & AI Innovator</h3>
+                        <p class="text-secondary leading-relaxed mb-6">
+                            With a strong foundation in business administration, extensive expertise in HR management, and a passion for leveraging AI and innovative technologies, I am committed to making a meaningful impact in every endeavor I undertake.
+                        </p>
+                        <p class="text-secondary leading-relaxed mb-6">
+                            My achievements and leadership roles reflect my dedication to excellence, creativity, and continuous learning. As the founder of LPOFT Nepal, I strive to drive forward-thinking initiatives that inspire and transform lives.
+                        </p>
+                        <p class="text-secondary leading-relaxed">
+                            Whether through my work in media, my role as a trainer and choreographer, or my involvement in AI and content creation, I am passionate about pushing boundaries and exploring new possibilities.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                        <i class="fas fa-briefcase text-3xl text-primary mb-3"></i>
+                        <h4 class="font-semibold mb-2">MBA in HR</h4>
+                        <p class="text-sm text-secondary">DAV Business College</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                        <i class="fas fa-certificate text-3xl text-primary mb-3"></i>
+                        <h4 class="font-semibold mb-2">Prompt Engineer</h4>
+                        <p class="text-sm text-secondary">Vanderbilt University</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                        <i class="fas fa-video text-3xl text-primary mb-3"></i>
+                        <h4 class="font-semibold mb-2">Content Creator</h4>
+                        <p class="text-sm text-secondary">YouTube & Media</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                        <i class="fas fa-users text-3xl text-primary mb-3"></i>
+                        <h4 class="font-semibold mb-2">Founder</h4>
+                        <p class="text-sm text-secondary">LPOFT Nepal</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resume Section -->
+        <section id="resume" class="section-content hidden p-8 lg:p-12">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-slate-800 mb-8">Resume</h2>
+                
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-6 text-slate-800">Education</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-primary">
+                                <h4 class="text-lg font-semibold text-slate-800">Master of Business Administration (MBA)</h4>
+                                <p class="text-accent font-medium">HR Management Specialization</p>
+                                <p class="text-secondary text-sm mb-2">DAV Business College</p>
+                                <p class="text-xs text-secondary">2021 - 2023</p>
+                            </div>
+                            
+                            <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-accent">
+                                <h4 class="text-lg font-semibold text-slate-800">Certified Prompt Engineer</h4>
+                                <p class="text-accent font-medium">AI & Machine Learning</p>
+                                <p class="text-secondary text-sm mb-2">Vanderbilt University</p>
+                                <p class="text-xs text-secondary">2023</p>
+                            </div>
+                        </div>
+                        
+                        <h3 class="text-2xl font-semibold mb-6 mt-12 text-slate-800">Certifications</h3>
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <ul class="space-y-3">
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-3"></i>Fashion Choreographer Certification</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-3"></i>Public Relations Specialist</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-3"></i>Leadership Development Program</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle text-green-500 mr-3"></i>Digital Marketing Certification</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-6 text-slate-800">Professional Experience</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-primary">
+                                <h4 class="text-lg font-semibold text-slate-800">Founder & CEO</h4>
+                                <p class="text-accent font-medium">LPOFT Nepal</p>
+                                <p class="text-xs text-secondary mb-3">2022 - Present</p>
+                                <ul class="text-sm text-secondary space-y-1">
+                                    <li>• Leading innovative initiatives in technology and education</li>
+                                    <li>• Developing AI-driven solutions for business optimization</li>
+                                    <li>• Managing cross-functional teams and strategic partnerships</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-accent">
+                                <h4 class="text-lg font-semibold text-slate-800">Fashion Choreographer & Trainer</h4>
+                                <p class="text-accent font-medium">Freelance</p>
+                                <p class="text-xs text-secondary mb-3">2020 - Present</p>
+                                <ul class="text-sm text-secondary space-y-1">
+                                    <li>• Choreographing fashion shows and cultural events</li>
+                                    <li>• Training aspiring models and performers</li>
+                                    <li>• Collaborating with fashion brands and designers</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-green-500">
+                                <h4 class="text-lg font-semibold text-slate-800">Content Creator</h4>
+                                <p class="text-accent font-medium">YouTube & Digital Media</p>
+                                <p class="text-xs text-secondary mb-3">2019 - Present</p>
+                                <ul class="text-sm text-secondary space-y-1">
+                                    <li>• Creating educational and entertainment content</li>
+                                    <li>• Building engaged communities across platforms</li>
+                                    <li>• Leveraging AI tools for content optimization</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section-content hidden p-8 lg:p-12">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-slate-800 mb-8">Projects & Achievements</h2>
+                
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                        <!-- Educational technology and AI concepts visualization -->
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" alt="Educational Technology" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-3 text-slate-800">Educational & Training</h3>
+                            <p class="text-secondary mb-4">A comprehensive review of my educational journey, professional training programs, and continuous learning initiatives in HR management and AI technologies.</p>
+                            <div class="flex items-center text-primary text-sm font-medium">
+                                <i class="fas fa-graduation-cap mr-2"></i>
+                                MBA • Prompt Engineering • Leadership
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                        <!-- Awards and recognition ceremony with trophies -->
+                        <img src="https://images.unsplash.com/photo-1591115765373-5207764f72e7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" alt="Awards and Recognition" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-3 text-slate-800">Achievements & Recognitions</h3>
+                            <p class="text-secondary mb-4">Highlighting my professional accomplishments, industry recognitions, and awards that demonstrate excellence in HR management, content creation, and innovation.</p>
+                            <div class="flex items-center text-primary text-sm font-medium">
+                                <i class="fas fa-trophy mr-2"></i>
+                                Industry Awards • Certifications • Recognition
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                        <!-- Leadership team in professional business setting -->
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" alt="Leadership and Teamwork" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-3 text-slate-800">Leadership & Organizational Roles</h3>
+                            <p class="text-secondary mb-4">Showcasing my leadership positions, organizational responsibilities, and roles that have shaped my professional journey and impact on communities.</p>
+                            <div class="flex items-center text-primary text-sm font-medium">
+                                <i class="fas fa-users mr-2"></i>
+                                LPOFT Nepal • Team Leadership • Innovation
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-12 bg-gradient-to-r from-primary to-accent rounded-xl p-8 text-white text-center">
+                    <h3 class="text-2xl font-bold mb-4">Ready to Collaborate?</h3>
+                    <p class="mb-6">I invite you to connect with me and join me on this exciting journey. Together, we can create a future filled with innovation, creativity, and limitless potential.</p>
+                    <a href="#" class="inline-flex items-center bg-white text-primary px-6 py-3 rounded-lg hover:bg-gray-100 transition-colors font-medium" data-section="contact">
+                        Get In Touch <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="section-content hidden p-8 lg:p-12">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-slate-800 mb-8">Gallery</h2>
+                <p class="text-secondary mb-12 text-center max-w-2xl mx-auto">
+                    Explore my gallery showcasing professional moments, achievements, work samples, and memorable experiences throughout my journey in HR management, AI innovation, and content creation.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Professional business meeting and networking event -->
+                    <div class="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                        <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" alt="Professional Networking Event" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <p class="text-white font-medium">Professional Networking</p>
+                        </div>
+                    </div>
+                    
+                    <!-- AI technology and innovation workspace -->
+                    <div class="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                        <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" alt="AI Technology Innovation" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <p class="text-white font-medium">AI Innovation</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Fashion choreography and training session -->
+                    <div class="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                        <img src="https://pixabay.com/get/g00ae1b27c58963f0970c0dc32edb2b58a3bf57cbb630467dad6ae055a3f411baa59b2790abf0545b6daf38b3cb069364c4062f03d095a482d123c6c2f590d61c_1280.jpg" alt="Fashion Choreography Training" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <p class="text-white font-medium">Fashion Choreography</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Leadership team building and collaboration -->
+                    <div class="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" alt="Leadership Team Building" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <p class="text-white font-medium">Team Leadership</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Content creation and YouTube workspace -->
+                    <div class="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                        <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" alt="Content Creation Studio" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <p class="text-white font-medium">Content Creation</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Awards ceremony and recognition event -->
+                    <div class="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" alt="Awards Recognition Event" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <p class="text-white font-medium">Awards & Recognition</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="section-content hidden p-8 lg:p-12">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-slate-800 mb-8 text-center">Testimonials</h2>
+                <p class="text-secondary mb-12 text-center max-w-2xl mx-auto">
+                    Discover what colleagues, clients, and collaborators have to say about working with me. These testimonials reflect the experiences of those who have witnessed my skills and dedication.
+                </p>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <div class="flex items-center mb-6">
+                            <!-- Professional business executive portrait -->
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=150&h=150" alt="Dr. Rajesh Sharma" class="w-16 h-16 rounded-full object-cover mr-4">
+                            <div>
+                                <h4 class="font-semibold text-slate-800">Dr. Rajesh Sharma</h4>
+                                <p class="text-sm text-secondary">Dean, DAV Business College</p>
+                            </div>
+                        </div>
+                        <p class="text-secondary italic mb-4">
+                            "Keshav has always stood out as an exceptional student with remarkable dedication to HR management principles. His innovative approach to integrating AI technologies with traditional HR practices is truly commendable."
+                        </p>
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <div class="flex items-center mb-6">
+                            <!-- Female business professional portrait -->
+                            <img src="https://pixabay.com/get/g7948626d732044b89b16cf42d2ea66203ab51987f3eecead276c9a685a522c9d694c26be0eef85cf81007caf0ecceb099521f3bce2ad5adb23761c65bb440070_1280.jpg" alt="Priya Adhikari" class="w-16 h-16 rounded-full object-cover mr-4">
+                            <div>
+                                <h4 class="font-semibold text-slate-800">Priya Adhikari</h4>
+                                <p class="text-sm text-secondary">HR Director, Tech Solutions Inc.</p>
+                            </div>
+                        </div>
+                        <p class="text-secondary italic mb-4">
+                            "Working with Keshav on AI-driven HR solutions has been an incredible experience. His expertise in prompt engineering and deep understanding of human resources creates perfect synergy for modern workplace challenges."
+                        </p>
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <div class="flex items-center mb-6">
+                            <!-- Creative professional and choreographer -->
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=150&h=150" alt="Arun Thapa" class="w-16 h-16 rounded-full object-cover mr-4">
+                            <div>
+                                <h4 class="font-semibold text-slate-800">Arun Thapa</h4>
+                                <p class="text-sm text-secondary">Fashion Designer & Event Coordinator</p>
+                            </div>
+                        </div>
+                        <p class="text-secondary italic mb-4">
+                            "Keshav's choreography skills and creative vision have elevated our fashion shows to new heights. His ability to blend traditional elements with modern innovation is truly remarkable."
+                        </p>
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <div class="flex items-center mb-6">
+                            <!-- Young entrepreneur and startup founder -->
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=150&h=150" alt="Sameer Ghimire" class="w-16 h-16 rounded-full object-cover mr-4">
+                            <div>
+                                <h4 class="font-semibold text-slate-800">Sameer Ghimire</h4>
+                                <p class="text-sm text-secondary">Tech Entrepreneur & Startup Mentor</p>
+                            </div>
+                        </div>
+                        <p class="text-secondary italic mb-4">
+                            "Keshav's leadership at LPOFT Nepal demonstrates his visionary approach to technology and innovation. His work in AI and content creation is inspiring the next generation of entrepreneurs."
+                        </p>
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section-content hidden p-8 lg:p-12">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-slate-800 mb-8 text-center">Get In Touch</h2>
+                <p class="text-secondary mb-12 text-center max-w-2xl mx-auto">
+                    Have a project in mind or just want to say hello? Fill out the form below and I'll get back to you as soon as possible. Let's explore new opportunities together.
+                </p>
+                
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-6 text-slate-800">Contact Information</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-center">
+                                <div class="bg-primary text-white p-3 rounded-lg mr-4">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-slate-800">Location</h4>
+                                    <p class="text-secondary">Kathmandu, Nepal</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="bg-primary text-white p-3 rounded-lg mr-4">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-slate-800">Email</h4>
+                                    <p class="text-secondary">keshav.gautam@lpoftnepal.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="bg-primary text-white p-3 rounded-lg mr-4">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-slate-800">Phone</h4>
+                                    <p class="text-secondary">+977 98XXXXXXXX</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="font-medium text-slate-800 mb-4">Follow Me</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="bg-primary text-white p-3 rounded-lg hover:bg-blue-700 transition-colors">
+                                    <i class="fab fa-linkedin"></i>
+                                </a>
+                                <a href="#" class="bg-primary text-white p-3 rounded-lg hover:bg-blue-700 transition-colors">
+                                    <i class="fab fa-youtube"></i>
+                                </a>
+                                <a href="#" class="bg-primary text-white p-3 rounded-lg hover:bg-blue-700 transition-colors">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="bg-primary text-white p-3 rounded-lg hover:bg-blue-700 transition-colors">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <form class="space-y-6" data-mock="true">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-2">Your Name</label>
+                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors" placeholder="Enter your full name">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-2">Your Email</label>
+                                <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors" placeholder="Enter your email address">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-2">Subject</label>
+                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors" placeholder="Enter message subject">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-2">Message</label>
+                                <textarea rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors resize-none" placeholder="Enter your message"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-primary text-white py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium" data-implementation="Should validate form and handle submission">
+                                Send Message <i class="fas fa-paper-plane ml-2"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileOverlay" class="lg:hidden fixed inset-0 bg-black bg-opacity-50 z-30 hidden"></div>
+
+    <script>
+        // TODO: Implement business logic, API calls, or state management
+        (function() {
+            // Navigation functionality
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.section-content');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const sidebar = document.getElementById('sidebar');
+            const mobileOverlay = document.getElementById('mobileOverlay');
+
+            // Handle navigation clicks
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetSection = this.getAttribute('data-section');
+                    
+                    // Update active nav state
+                    navLinks.forEach(nav => {
+                        nav.classList.remove('text-primary', 'bg-blue-50');
+                        nav.classList.add('text-secondary');
+                    });
+                    this.classList.remove('text-secondary');
+                    this.classList.add('text-primary', 'bg-blue-50');
+                    
+                    // Show target section
+                    sections.forEach(section => {
+                        section.classList.add('hidden');
+                    });
+                    document.getElementById(targetSection).classList.remove('hidden');
+                    
+                    // Close mobile menu if open
+                    if (window.innerWidth < 1024) {
+                        sidebar.classList.add('-translate-x-full');
+                        mobileOverlay.classList.add('hidden');
+                    }
+                });
+            });
+
+            // Handle internal navigation links
+            document.addEventListener('click', function(e) {
+                if (e.target.hasAttribute('data-section')) {
+                    e.preventDefault();
+                    const targetSection = e.target.getAttribute('data-section');
+                    
+                    // Update navigation
+                    navLinks.forEach(nav => {
+                        nav.classList.remove('text-primary', 'bg-blue-50');
+                        nav.classList.add('text-secondary');
+                    });
+                    
+                    const targetNav = document.querySelector(`[data-section="${targetSection}"]`);
+                    if (targetNav) {
+                        targetNav.classList.remove('text-secondary');
+                        targetNav.classList.add('text-primary', 'bg-blue-50');
+                    }
+                    
+                    // Show section
+                    sections.forEach(section => {
+                        section.classList.add('hidden');
+                    });
+                    document.getElementById(targetSection).classList.remove('hidden');
+                }
+            });
+
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', function() {
+                sidebar.classList.toggle('-translate-x-full');
+                mobileOverlay.classList.toggle('hidden');
+            });
+
+            // Close mobile menu when clicking overlay
+            mobileOverlay.addEventListener('click', function() {
+                sidebar.classList.add('-translate-x-full');
+                mobileOverlay.classList.add('hidden');
+            });
+
+            // Close mobile menu on resize
+            window.addEventListener('resize', function() {
+                if (window.innerWidth >= 1024) {
+                    sidebar.classList.remove('-translate-x-full');
+                    mobileOverlay.classList.add('hidden');
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
